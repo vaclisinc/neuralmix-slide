@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuralMix — Executive Summary</title>
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+<div id="progress"></div>
+<div id="deck"></div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div id="lightbox-inner" onclick="event.stopPropagation()">
+    <button id="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-text">
+      <div id="lightbox-title"></div>
+      <div id="lightbox-why"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<div id="nav">
+  <button class="nbtn" id="prev" onclick="go(-1)" disabled>
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <span id="counter">1 / 15</span>
+  <button class="nbtn" id="next" onclick="go(1)">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<!-- Dots -->
+<div id="dots"></div>
+
+<script src="js/deck.js"></script>
+</body>
+</html>
