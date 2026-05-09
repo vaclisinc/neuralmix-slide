@@ -30,12 +30,15 @@ let cur = 0;
 /* ─── Loader ─── */
 async function loadDeck() {
   const deck = document.getElementById('deck');
-  for (let i = 0; i < SLIDES.length; i++) {
-    const res = await fetch('slides/' + SLIDES[i] + '.html');
+  const slides = await Promise.all(SLIDES.map(async (name, i) => {
+    const res = await fetch('slides/' + name + '.html');
+    if (!res.ok) throw new Error('Failed to load slide: ' + name);
     const html = await res.text();
     const wrapper = document.createElement('div');
     wrapper.innerHTML = html.trim();
     const slide = wrapper.firstElementChild;
+
+    if (!slide) throw new Error('Invalid slide markup: ' + name);
 
     // Auto-assign id and number
     slide.id = 'slide-' + i;
@@ -47,9 +50,13 @@ async function loadDeck() {
     if (badge) badge.textContent = num;
 
     if (i === 0) slide.classList.add('active');
+    return slide;
+  }));
 
+  for (const slide of slides) {
     deck.appendChild(slide);
   }
+
   buildDots();
   sync();
 }
